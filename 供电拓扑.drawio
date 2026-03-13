@@ -1,0 +1,86 @@
+<mxfile host="Electron" agent="Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) draw.io/28.2.5 Chrome/138.0.7204.251 Electron/37.6.1 Safari/537.36" version="28.2.5">
+  <diagram name="第 1 页" id="j-ADIjZoctDHJT6wZdt9">
+    <mxGraphModel dx="935" dy="585" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="850" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-2" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="zPqYCTroNJVBBE5PO-vE-2" target="vjWET_ie_wjIa9KJAbIj-1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-6" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="zPqYCTroNJVBBE5PO-vE-2" target="vjWET_ie_wjIa9KJAbIj-4">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="zPqYCTroNJVBBE5PO-vE-2" value="Limo Ultra" style="rounded=0;whiteSpace=wrap;html=1;" parent="1" vertex="1">
+          <mxGeometry x="385" y="370" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-17" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-1" target="vjWET_ie_wjIa9KJAbIj-16">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="210" />
+              <mxPoint x="650" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-20" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-1" target="vjWET_ie_wjIa9KJAbIj-14">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="210" />
+              <mxPoint x="500" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-21" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-1" target="vjWET_ie_wjIa9KJAbIj-12">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="210" />
+              <mxPoint x="355" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-22" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-1" target="vjWET_ie_wjIa9KJAbIj-7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="425" y="210" />
+              <mxPoint x="210" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-1" value="Jetson Orin Nano" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="366" y="260" width="118" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-5" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-3" target="zPqYCTroNJVBBE5PO-vE-2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-3" value="Battery" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="230" y="370" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-4" value="Motor" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="540" y="370" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-24" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;" edge="1" parent="1" source="vjWET_ie_wjIa9KJAbIj-7" target="vjWET_ie_wjIa9KJAbIj-23">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="210" />
+              <mxPoint x="150" y="210" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-7" value="USB HUB" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="170" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-12" value="Ydlidar" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="315" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-14" value="Camera" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="460" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-16" value="USB HUB" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="610" y="90" width="80" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="vjWET_ie_wjIa9KJAbIj-23" value="Monitor" style="rounded=0;whiteSpace=wrap;html=1;" vertex="1" parent="1">
+          <mxGeometry x="110" y="260" width="80" height="50" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
