@@ -42,23 +42,23 @@ Version: 1.0.0
 	<tr>
 		<td rowspan="7">机械参数</td>
 		<td>外形尺寸</td>
-        <td>322*220*251mm</td>
+        <td>348*230*220mm</td>
 	</tr>
 	<tr>
 		<td>轴距</td>
-        <td>200mm</td>
+        <td>210mm</td>
 	</tr>
     	<tr>
 		<td>轮距</td>
-        <td>175mm</td>
+        <td>165mm</td>
 	</tr>
     	<tr>
 		<td>自重</td>
-        <td>4.8kg</td>
+        <td>6.8kg</td>
 	</tr>
     	<tr>
 		<td>负载</td>
-        <td>4kg</td>
+        <td>5kg</td>
 	</tr>
     	<tr>
 		<td>最小离地间隙</td>
@@ -66,7 +66,7 @@ Version: 1.0.0
 	</tr>
     	<tr>
 		<td>驱动方式</td>
-            <td>轮毂电机(4x14.4W)</td>
+            <td>轮毂电机×4、舵机电机×4</td>
 	</tr>
 <tr>
 		<td rowspan="4">性能参数</td>
@@ -82,10 +82,10 @@ Version: 1.0.0
         <td>-10~+40℃</td>
 	</tr>
 <tr>
-		<td>最大爬坡角度</td>
-        <td>20°</td>
+		<td>越障高度</td>
+        <td>24</td>
 	</tr>
-	<td rowspan="11">系统参数</td>
+	<td rowspan="12">系统参数</td>
 		<td>电源接口</td>
         <td>DC（5.5x2.1mm)</td>
 	</tr>
@@ -95,7 +95,7 @@ Version: 1.0.0
 	</tr>
 	<tr>
 		<td>系统</td>
-        <td>Ubuntu20.04</td>
+        <td>Ubuntu22.04</td>
 	</tr>
     	<tr>
 		<td>IMU</td>
@@ -113,21 +113,25 @@ Version: 1.0.0
 	</tr>
     	<tr>
 		<td>电池</td>
-            <td>10Ah 12V</td>
+            <td>15Ah 12V</td>
 	</tr>
     	<tr>
 		<td>工作时间</td>
-            <td>2.5H</td>
+            <td>5H</td>
 	</tr>
     	<tr>
-		<td>待机时间</td>
-            <td>4h</td>
+		<td>充电时间</td>
+            <td>3h</td>
 	</tr>
     	<tr>
 		<td>通讯接口</td>
-            <td>WIFI、蓝牙</td>
+            <td>WIFI</td>
 	</tr>
-	<td rowspan="5">传感器</td>
+	  	<tr>
+		<td>电源接口</td>
+            <td>XT30</td>
+	</tr>
+	<td rowspan="4">传感器</td>
 		<td>激光雷达</td>
         <td>EAI T-mini Pro</td>
 	</tr>
@@ -137,11 +141,7 @@ Version: 1.0.0
 	</tr>
     	<tr>
 		<td>USB-HUB </td>
-            <td>TYPE-C x1、USB2.0 x2、HDMI</td>
-	</tr>
-    	<tr>
-		<td>前显示器</td>
-            <td>1.54寸128x64白色OLED显示屏</td>
+            <td>USB3.0 x6</td>
 	</tr>
     	<tr>
 		<td>后显示器</td>
@@ -149,13 +149,14 @@ Version: 1.0.0
 	</tr>
 	<td rowspan="2">控制参数</td>
 		<td>控制模式</td>
-        <td>手机APP、指令控制</td>
+        <td>遥控模式、指令控制</td>
 	</tr>
 	<tr>
-		<td>手机APP</td>
-        <td>蓝牙/极限距离10m</td>
+		<td>遥控器</td>
+        <td>极限距离50m</td>
 	</tr>
 </table>
+
 
 ### 1.4 Nvidia Jetson Orin Nano介绍
 
@@ -199,7 +200,7 @@ Jetson Orin Nano是一款基于英伟达（NVIDIA）Orin芯片的嵌入式AI计�
 
 ⑨　电源开关；
 
-⑩ 	电量表；
+⑩    电量表；
 
 ⑪　USB HUB；
 
@@ -498,9 +499,9 @@ ros2 launch limo_ultra_base limo_ultra_base.launch.py
    - 作用：发布机器人轮式里程计数据，用于估计机器人在地面上的运动。
    - 消息类型：nav_msgs/msg/Odometry。
 
-## 五、雷达建图
+## 四、雷达建图
 
-### 5.1 雷达介绍和使用
+### 4.1 雷达介绍和使用
 
 YDLIDAR T-mini Pro 激光雷达是深圳玩智商科技有限公司（EAI）研发的一款 360°2D 激光雷达（以下简称：T-mini Pro）。本产品基于脉冲 ToF 测距原理，并配以相关光学、电 学、算法设计，实现高频高精度的距离测量，同时，机械结构 360 度旋转，不断获取角度信 息，从而实现了 360 度扫描测距，输出扫描环境的点云数据。
 
@@ -538,13 +539,13 @@ roslaunch limo_bringup lidar_rviz.launch
 
 这时候可以把遥控器/App调为遥控模式，遥控小车进行移动，这时会看到激光的数据也会跟着变化。
 
-### 5.2 cartographer建图
+### 4.2 cartographer建图
 
-#### 5.2.1 cartographer建图算法介绍
+#### 4.2.1 cartographer建图算法介绍
 
 cartographer是google推出的一套基于图优化的SLAM算法。该算法的主要目标是实现低计算资源消耗，达到实时SLAM的目的。该算法主要分为两个部分，第一个部分称为Local SLAM, 该部分通过一帧帧的Laser Scan建立并维护一系列的Submap，而所谓的submap就是一系列的Grid Map。算法的第二个部分，称为Global SLAM的部分，就是通过Loop Closure来进行闭环检测，来消除累积误差：当一个submap构建完成，也就是不会再有新的laser scan插入到该submap时，算法会将该submap加入到闭环检测中。
 
-#### 5.2.2 cartographer建图实践操作
+#### 4.2.2 cartographer建图实践操作
 
 > 注：在运行命令之前，请确保其他终端中的程序已经终止，终止命令为：Ctrl+c
 
@@ -580,9 +581,9 @@ cd /home/agilex/agilex_ws/src/limo_ultra/limo_ultra_bringup/maps
 ros2 run nav2_map_server map_saver_cli -f map11
 ```
 
-### 5.3 slam_toolbox建图
+### 4.3 slam_toolbox建图
 
-#### 5.3.1 slam_toolbox建图算法介绍
+#### 4.3.1 slam_toolbox建图算法介绍
 
 Slam Toolbox 是一套用于 2D SLAM 的工具和功能集，由[Steve Macenski](https://www.linkedin.com/in/steve-macenski-41a985101)在[Simbe Robotics](https://www.simberobotics.com/)工作期间构建，在三星研究院工作期间维护，并主要利用他的空闲时间进行维护。
 
@@ -599,7 +600,7 @@ Slam Toolbox 是一套用于 2D SLAM 的工具和功能集，由[Steve Macenski]
 - RVIZ 中的图形操作工具可在映射过程中操作节点和连接。
 - 地图序列化和无损数据存储
 
-#### 5.3.2 slam_toolbox建图实践操作
+#### 4.3.2 slam_toolbox建图实践操作
 
 > 注：在运行命令之前，请确保其他终端中的程序已经终止，终止命令为：Ctrl+c
 
@@ -635,9 +636,9 @@ cd /home/agilex/agilex_ws/src/limo_ultra/limo_ultra_bringup/maps
 ros2 run nav2_map_server map_saver_cli -f map11
 ```
 
-## 六、雷达导航
+## 五、雷达导航
 
-### 6.1 导航框架
+### 5.1 导航框架
 
 Nav2 是 ROS 导航栈的专业支持升级版，它采用了与自动驾驶车辆相同的技术，并针对移动和地面机器人进行了优化和重构。该项目使移动机器人能够在复杂环境中导航，完成用户定义的应用任务，几乎支持任何类型的机器人运动学。它不仅可以从 A 点移动到 B 点，还可以拥有中间姿态，并执行其他类型的任务，例如目标跟踪、全覆盖导航等等。
 
@@ -645,7 +646,7 @@ Nav2 是 ROS 导航栈的专业支持升级版，它采用了与自动驾驶车�
 
 Nav2 使用行为树，通过协调多个独立的模块化服务器来创建定制化的智能导航行为。任务服务器可用于计算路径、控制力度、行为或任何其他与导航相关的任务。这些独立的服务器通过 ROS 接口（例如动作服务器或服务）与行为树 (BT) 通信。一个机器人可以利用多种不同的行为树来执行各种独特而复杂的任务。
 
-### 6.2 Limo Ultra导航功能
+### 5.2 Limo Ultra导航功能
 
 （1）首先启动雷达，在终端中输入命令：
 
@@ -697,9 +698,9 @@ ros2 launch limo_ultra_bringup limo_nav2.launch.py
 
 
 
-## 七、深度相机+雷达建图
+## 六、深度相机+雷达建图
 
-### 7.1 ORBBEC®Dabai的介绍与使用
+### 6.1 ORBBEC®Dabai的介绍与使用
 
 ORBBEC®Dabai 是基于双目结构光 3D 成像技术的深度相机，主要包括左红外相机(IR camera1)、右红外相机(IR camera2)、一个红外投影仪(IR projector)以及深度计算处理器(depth processor)。红外投影仪用于向目标场景(Scene)投射结构光图案(散斑图案)，左红外相机以及或红外相机分别采集目标的左红外结构光图像以及右红外结构光图像，深度计算处理器接收左红外结构光图像、右红外结构光图像后执行深度计算算法并输出目标场景的深度图像。
 
@@ -723,7 +724,7 @@ ORBBEC®Dabai 是基于双目结构光 3D 成像技术的深度相机，主要�
 | 安全性                           | Class1 激光                                                  |
 | 尺寸(毫米)                       | 长59.6X宽17.4X厚11.1mm                                       |
 
-### 7.2 启动深度相机
+### 6.2 启动深度相机
 
 首先启动ORBBEC®Dabai摄像头，运行下面的命令：
 
@@ -739,7 +740,7 @@ ros2 run rqt_image_view rqt_image_view
 
 ![](img/rgb_1.png)
 
-### 7.3 rtabmap算法介绍
+### 6.3 rtabmap算法介绍
 
 RTAB-Map（Real-Time Appearance-Based Mapping）是一种用于同时定位与地图构建（SLAM）的算法，旨在在实时性能和地图质量之间取得平衡。RTAB-Map是基于图的SLAM系统，能够在运行时（real-time）构建稠密的3D地图。
 
@@ -751,7 +752,7 @@ RTAB-Map（Real-Time Appearance-Based Mapping）是一种用于同时定位与�
 4. **循环检测和闭环优化：** RTAB-Map通过循环检测来识别之前访问过的地图区域，然后通过优化技术来校正先前的轨迹和地图。这有助于减小误差并提高地图的一致性。
 5. **RGB-D传感器支持：** RTAB-Map直接支持RGB-D传感器，如Microsoft Kinect，以获取深度信息，从而提高地图的准确性和稠密程度。
 
-### 7.4  rtabmap算法建图
+### 6.4  rtabmap算法建图
 
 > 注：在运行命令之前，请确保其他终端中的程序已经终止，终止命令为：Ctrl+c
 
@@ -813,9 +814,9 @@ ros2 launch limo_ultra_bringup limo_rtab_nav2.launch.py
 
 ![](img/rtab_nav2_2.png)
 
-## 八、视觉功能
+## 七、视觉功能
 
-### 6.2 颜色跟踪
+### 7.1 颜色跟踪
 
 视觉颜色跟踪是一种基于图像处理的目标检测和跟踪技术，可以实现对特定颜色的目标进行实时追踪和定位。
 
@@ -842,7 +843,7 @@ ros2 launch astra_camera dabai.launch.py
 
 
 
-### 6.3 二维码跟踪
+### 7.2 二维码跟踪
 
 二维码是用某种特定的几何图形按一定规律在平面（二维方向上）分布的、黑白相间的、记录数据符号信息的图形。在代码编制上巧妙地利用构成计算机内部逻辑基础的“0”、“1”比特流的概念，使用若干个与二进制相对应的几何形体来表示文字数值信息，通过图象输入设备或光电扫描设备自动识读以实现信息自动处理。它具有条码技术的一些共性：每种码制有其特定的字符集，每个字符占有一定的宽度，具有一定的校验功能等。同时还具有对不同行的信息自动识别功能，以及处理图形旋转变化点。
 
