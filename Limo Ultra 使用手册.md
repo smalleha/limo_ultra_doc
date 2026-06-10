@@ -816,7 +816,28 @@ ros2 launch limo_ultra_bringup limo_rtab_nav2.launch.py
 
 ## 七、视觉功能
 
-### 7.1 颜色跟踪
+### 7.1 文字识别
+
+通过获取相机的rgb图像，对图像进行灰度化、二值化处理，在利用pytesseract文字识别库对图像的英文字母或数字进行识别，把识别的结果发布到/ocr/result话题中。
+
+启动摄像头：
+
+```
+ros2 launch astra_camera dabai.launch.py
+```
+
+启动文字识别功能：
+
+```
+cd /home/agilex/agilex_ws/src/limo_visions/scripts
+python3 limo_recognition_text_read.py
+```
+
+![](./img/recognition_text.png)
+
+
+
+### 7.2 颜色跟踪
 
 视觉颜色跟踪是一种基于图像处理的目标检测和跟踪技术，可以实现对特定颜色的目标进行实时追踪和定位。
 
@@ -832,18 +853,18 @@ ros2 launch limo_ultra_bringup limo_rtab_nav2.launch.py
 启动摄像头：
 
 ```
-ros2 launch astra_camera dabai.launch.py
+ros2 launch orbbec_camera dabai.launch.py
 ```
 
 把色块放到limo的视野范围中，启动颜色跟踪功能：
 
 ```
-
+ros2 run limo_visions object_detect
 ```
 
+![](./img/object_detect.png)
 
-
-### 7.2 二维码跟踪
+### 7.3 二维码跟踪
 
 二维码是用某种特定的几何图形按一定规律在平面（二维方向上）分布的、黑白相间的、记录数据符号信息的图形。在代码编制上巧妙地利用构成计算机内部逻辑基础的“0”、“1”比特流的概念，使用若干个与二进制相对应的几何形体来表示文字数值信息，通过图象输入设备或光电扫描设备自动识读以实现信息自动处理。它具有条码技术的一些共性：每种码制有其特定的字符集，每个字符占有一定的宽度，具有一定的校验功能等。同时还具有对不同行的信息自动识别功能，以及处理图形旋转变化点。
 
@@ -877,9 +898,51 @@ ros2 launch aruco_ros single.launch.py
 ros2 run limo_visions move_to_ar
 ```
 
+### 7.4 yolo识别
 
+使用 Ultralytics YOLO 进行实时对象检测和分割
 
+**功能实现**：
 
+启动摄像头：
+
+```
+ros2 launch astra_camera dabai.launch.py
+```
+
+启动yolo识别节点：
+
+```
+ros2 launch trt_yolo yolov8n_det.launch.py
+```
+
+![](./img/yolo.png)
+
+### 7.5 人物跟踪
+
+使用 Ultralytics YOLO 对人物实时识别跟踪
+
+**功能实现**：
+
+启动摄像头：
+
+```
+ros2 launch astra_camera dabai.launch.py
+```
+
+启动yolo识别节点：
+
+```
+ros2 launch limo_person_trt person_detector_trt.launch.py
+```
+
+启动人物跟随节点：
+
+```
+ros2 run limo_vision_pkg person_follow_node
+```
+
+![](./img/yolo_person.png)
 
 
 
